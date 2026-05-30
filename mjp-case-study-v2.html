@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MJP Electrical — Case Study · Olaide Bello</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080b0a;
+  --bg2:#0f1410;
+  --bg3:#161d17;
+  --surface:#1c261e;
+  --surface2:#233027;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --text:#e8ede9;
+  --text2:#8fa192;
+  --text3:#5a6e5c;
+  --accent:#4ade80;
+  --accent2:#22c55e;
+  --red:#f87171;
+  --amber:#fbbf24;
+  --serif:'Instrument Serif',serif;
+  --sans:'Geist',sans-serif;
+  --mono:'Geist Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── NOISE OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.4}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);backdrop-filter:blur(20px);background:rgba(8,11,10,0.8)}
+.nav-logo{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--accent);letter-spacing:0.05em}
+.nav-tag{font-size:12px;color:var(--text3);border:1px solid var(--border2);padding:4px 12px;border-radius:100px;font-weight:400}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 40px 64px;position:relative;overflow:hidden}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(ellipse 80% 70% at 50% 100%,black 30%,transparent 100%)}
+.hero-glow{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:600px;height:300px;background:radial-gradient(ellipse,rgba(74,222,128,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:28px;display:flex;align-items:center;gap:10px}
+.hero-eyebrow::before{content:'';display:inline-block;width:24px;height:1px;background:var(--accent)}
+.hero h1{font-family:var(--serif);font-size:clamp(52px,8vw,104px);line-height:0.95;letter-spacing:-0.01em;margin-bottom:40px;position:relative;z-index:1}
+.hero h1 .line2{color:var(--accent);font-style:italic}
+.hero h1 .line3{color:var(--text3)}
+.hero-sub{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.hero-desc{max-width:480px;font-size:15px;color:var(--text2);line-height:1.75;font-weight:300}
+.hero-kpi-row{display:flex;gap:1px;flex-shrink:0}
+.hero-kpi{background:var(--surface);padding:20px 28px;min-width:130px}
+.hero-kpi:first-child{border-radius:8px 0 0 8px}
+.hero-kpi:last-child{border-radius:0 8px 8px 0}
+.hero-kpi .v{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--accent);line-height:1;margin-bottom:4px}
+.hero-kpi .l{font-size:11px;color:var(--text3);line-height:1.4}
+
+/* ── SECTION SHELL ── */
+.section{padding:80px 40px;border-top:1px solid var(--border)}
+.section-header{display:flex;align-items:baseline;gap:16px;margin-bottom:48px}
+.section-num{font-family:var(--mono);font-size:11px;color:var(--text3);font-weight:400}
+.section-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);line-height:1.1;letter-spacing:-0.01em}
+.section-title em{font-style:italic;color:var(--accent)}
+
+/* ── SITUATION ── */
+.situation-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.situation-copy p{font-size:15px;color:var(--text2);font-weight:300;line-height:1.8;margin-bottom:16px}
+.revenue-delta{background:var(--surface);border:1px solid var(--border2);border-radius:8px;padding:28px;margin-top:8px}
+.revenue-delta .rd-label{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.revenue-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.revenue-row:last-child{border-bottom:none}
+.revenue-row .yr{font-family:var(--mono);font-size:12px;color:var(--text3)}
+.revenue-row .amt{font-family:var(--mono);font-size:18px;font-weight:500}
+.revenue-row.up .amt{color:var(--accent)}
+.revenue-row.down .amt{color:var(--red)}
+.revenue-row .badge{font-size:11px;padding:2px 8px;border-radius:4px}
+.revenue-row.up .badge{background:rgba(74,222,128,0.1);color:var(--accent)}
+.revenue-row.down .badge{background:rgba(248,113,113,0.1);color:var(--red)}
+.gaps-stack{display:flex;flex-direction:column;gap:2px}
+.gap-item{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:20px 22px;display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:14px;transition:border-color .2s,background .2s;cursor:default}
+.gap-item:hover{border-color:var(--border2);background:var(--surface)}
+.gap-item .gn{font-family:var(--mono);font-size:10px;color:var(--text3);letter-spacing:0.06em}
+.gap-item .gt{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
+.gap-item .gd{font-size:12px;color:var(--text3)}
+.gap-item .gi{font-family:var(--mono);font-size:13px;color:var(--red);font-weight:500;white-space:nowrap}
+
+/* ── MEDIA SECTION ── */
+.media-section{padding:80px 40px;border-top:1px solid var(--border)}
+.media-intro{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.media-intro-left{display:flex;align-items:baseline;gap:16px}
+.add-media-btn{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);background:rgba(74,222,128,0.08);border:1px solid rgba(74,222,128,0.2);padding:8px 18px;border-radius:6px;cursor:pointer;transition:all .2s}
+.add-media-btn:hover{background:rgba(74,222,128,0.15);border-color:rgba(74,222,128,0.35)}
+
+/* media grid */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.media-slot{background:var(--bg3);border:1px solid var(--border);border-radius:10px;overflow:hidden;position:relative;group}
+.media-slot .media-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.media-slot video.media-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.media-slot .media-caption{padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.media-slot .caption-text{font-size:13px;color:var(--text2);line-height:1.5;flex:1}
+.media-slot .caption-text[contenteditable="true"]{outline:none;border-bottom:1px dashed var(--border2)}
+.media-slot .caption-text[contenteditable="true"]:focus{border-color:var(--accent);color:var(--text)}
+.media-slot .media-type-badge{font-family:var(--mono);font-size:10px;padding:3px 8px;border-radius:4px;flex-shrink:0;margin-top:2px}
+.badge-img{background:rgba(74,222,128,0.1);color:var(--accent)}
+.badge-vid{background:rgba(251,191,36,0.1);color:var(--amber)}
+.media-slot .delete-btn{position:absolute;top:10px;right:10px;background:rgba(8,11,10,0.85);border:1px solid var(--border2);color:var(--text3);width:28px;height:28px;border-radius:6px;cursor:pointer;font-size:14px;display:none;align-items:center;justify-content:center;transition:all .2s}
+.media-slot:hover .delete-btn{display:flex}
+.delete-btn:hover{background:rgba(248,113,113,0.15);border-color:var(--red);color:var(--red)}
+
+/* drop zone */
+.drop-zone{border:2px dashed var(--border2);border-radius:10px;padding:48px;text-align:center;transition:all .2s;cursor:pointer;background:var(--bg3)}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--accent);background:rgba(74,222,128,0.04)}
+.drop-zone .dz-icon{font-size:32px;margin-bottom:12px;opacity:0.5}
+.drop-zone .dz-title{font-size:15px;font-weight:500;color:var(--text2);margin-bottom:6px}
+.drop-zone .dz-sub{font-size:12px;color:var(--text3)}
+
+/* VIDEO EMBED MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:32px;width:min(500px,90vw)}
+.modal-box h3{font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.modal-box p{font-size:13px;color:var(--text3);margin-bottom:24px;line-height:1.6}
+.modal-tabs{display:flex;gap:2px;margin-bottom:20px;background:var(--bg3);padding:3px;border-radius:8px}
+.modal-tab{flex:1;padding:8px;font-size:12px;font-weight:500;border:none;background:none;color:var(--text3);cursor:pointer;border-radius:6px;transition:all .15s;font-family:var(--sans)}
+.modal-tab.active{background:var(--surface2);color:var(--text)}
+.modal-input{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:12px 14px;color:var(--text);font-size:14px;font-family:var(--sans);outline:none;margin-bottom:8px;transition:border-color .2s}
+.modal-input:focus{border-color:var(--accent)}
+.modal-input::placeholder{color:var(--text3)}
+.modal-hint{font-size:11px;color:var(--text3);margin-bottom:20px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.btn-cancel{background:none;border:1px solid var(--border2);color:var(--text2);padding:9px 18px;border-radius:6px;cursor:pointer;font-size:13px;font-family:var(--sans);transition:border-color .2s}
+.btn-cancel:hover{border-color:var(--border2);color:var(--text)}
+.btn-confirm{background:var(--accent);color:#080b0a;border:none;padding:9px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;font-family:var(--sans);transition:opacity .2s}
+.btn-confirm:hover{opacity:.88}
+
+/* ── BUILD PHASES ── */
+.phases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.phase-card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:28px 24px;transition:border-color .2s}
+.phase-card:hover{border-color:var(--border2)}
+.phase-tag{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.phase-tag::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.phase-card h3{font-family:var(--serif);font-size:20px;line-height:1.2;margin-bottom:16px;color:var(--text)}
+.phase-card ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.phase-card ul li{font-size:13px;color:var(--text2);font-weight:300;padding-left:16px;position:relative;line-height:1.55}
+.phase-card ul li::before{content:'—';position:absolute;left:0;color:var(--text3);font-size:11px;top:1px}
+
+/* ── RESULTS ── */
+.results-bento{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:auto auto;gap:2px}
+.result-cell{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:28px 24px}
+.result-cell.wide{grid-column:span 2}
+.result-cell.tall-wide{grid-column:span 3}
+.result-cell .rv{font-family:var(--mono);font-size:38px;font-weight:500;color:var(--accent);line-height:1;margin-bottom:8px}
+.result-cell .rd{font-size:13px;color:var(--text2);font-weight:300;line-height:1.6}
+.result-cell.highlight{background:var(--accent);border-color:var(--accent)}
+.result-cell.highlight .rv{color:var(--bg)}
+.result-cell.highlight .rd{color:rgba(8,11,10,0.65)}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--border2)}
+.tl-item{position:relative;margin-bottom:32px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{position:absolute;left:-28px;top:4px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--border2)}
+.tl-item.done .tl-dot{background:var(--accent);border-color:var(--accent)}
+.tl-week{font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:4px}
+.tl-title{font-size:15px;font-weight:500;margin-bottom:6px}
+.tl-desc{font-size:13px;color:var(--text2);font-weight:300;line-height:1.65}
+
+/* ── QUOTE ── */
+.quote-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:48px;position:relative;overflow:hidden}
+.quote-wrap::before{content:'\201C';position:absolute;top:-10px;left:32px;font-family:var(--serif);font-size:160px;color:rgba(74,222,128,0.08);line-height:1;pointer-events:none}
+.quote-wrap blockquote{font-family:var(--serif);font-size:clamp(22px,3.5vw,36px);font-weight:400;font-style:italic;line-height:1.35;color:var(--text);margin-bottom:24px;position:relative;z-index:1;max-width:800px}
+.quote-source{font-family:var(--mono);font-size:12px;color:var(--text3);letter-spacing:0.05em}
+
+/* ── CTA ── */
+.cta-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cta-left h2{font-family:var(--serif);font-size:clamp(30px,4vw,48px);line-height:1.1;letter-spacing:-0.01em;margin-bottom:20px}
+.cta-left h2 em{font-style:italic;color:var(--accent)}
+.cta-left p{font-size:15px;color:var(--text2);font-weight:300;line-height:1.8;margin-bottom:16px}
+.cta-card{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:36px;position:sticky;top:100px}
+.cta-card-label{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.cta-card h3{font-family:var(--serif);font-size:24px;margin-bottom:20px}
+.deliverables{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.deliverables li{font-size:13px;color:var(--text2);font-weight:300;display:flex;gap:10px;line-height:1.5}
+.deliverables li::before{content:'✓';color:var(--accent);font-size:12px;font-weight:600;flex-shrink:0;margin-top:1px}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.price-main{font-family:var(--mono);font-size:38px;font-weight:500;color:var(--text)}
+.price-note{font-size:12px;color:var(--text3)}
+.price-sub{font-size:12px;color:var(--text3);margin-bottom:24px}
+.cta-primary{display:block;width:100%;padding:14px;background:var(--accent);color:var(--bg);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-align:center;border:none;border-radius:8px;cursor:pointer;text-decoration:none;transition:opacity .15s,transform .15s;margin-bottom:10px}
+.cta-primary:hover{opacity:.9;transform:translateY(-1px)}
+.cta-secondary{display:block;width:100%;padding:13px;background:none;color:var(--text2);font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;text-align:center;border:1px solid var(--border2);border-radius:8px;cursor:pointer;text-decoration:none;transition:border-color .15s,color .15s}
+.cta-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:24px 40px;display:flex;align-items:center;justify-content:space-between}
+.footer-brand{font-family:var(--mono);font-size:12px;color:var(--text3)}
+.footer-brand strong{color:var(--accent)}
+.footer-note{font-size:11px;color:var(--text3)}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero h1{animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both}
+.hero-eyebrow{animation:fadeUp .6s cubic-bezier(.22,1,.36,1) both}
+.hero-sub{animation:fadeUp .8s .15s cubic-bezier(.22,1,.36,1) both}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:14px 20px}
+  .hero,.section,.media-section,.results-bento{padding-left:20px;padding-right:20px}
+  .hero h1{font-size:clamp(40px,10vw,72px)}
+  .hero-sub{flex-direction:column;align-items:flex-start}
+  .hero-kpi-row{flex-wrap:wrap}
+  .hero-kpi{min-width:calc(50% - 1px)}
+  .situation-layout,.cta-wrap{grid-template-columns:1fr;gap:32px}
+  .phases-grid{grid-template-columns:1fr}
+  .results-bento{grid-template-columns:1fr 1fr}
+  .result-cell.wide,.result-cell.tall-wide{grid-column:span 1}
+  footer{flex-direction:column;gap:8px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">OB / Field Service Systems</span>
+  <span class="nav-tag">Case Study — MJP Electrical</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-eyebrow">Case Study · Bristol & Bath · May 2026</div>
+  <h1>
+    £160k revenue gap.<br>
+    <span class="line2">Closed in 4 weeks.</span><br>
+    <span class="line3">One sprint.</span>
+  </h1>
+  <div class="hero-sub">
+    <p class="hero-desc">MJP Electrical had the right architecture. The integrations were broken, the data was invisible, and revenue was leaking from every gap. We rebuilt the pipes — and the business could see itself clearly for the first time.</p>
+    <div class="hero-kpi-row">
+      <div class="hero-kpi">
+        <div class="v">£212k</div>
+        <div class="l">Won revenue unlocked</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="v">479</div>
+        <div class="l">Jobs correctly tracked</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="v">&lt;2%</div>
+        <div class="l">Integration failure rate</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="v">30:1</div>
+        <div class="l">Sprint ROI (conservative)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SITUATION -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">The situation</h2>
+  </div>
+  <div class="situation-layout">
+    <div class="situation-copy">
+      <p>Mark John Parry built a seven-stage operational architecture before hiring anyone to run it. Five platforms. Clear data ownership rules. The design was genuinely impressive — one of the most documented operational setups in the field service sector.</p>
+      <p>But the integrations between the platforms were failing silently. Leads were getting lost between GHL and ServiceM8. Engineers were self-scheduling, creating invisible white space. Quotes were expiring with zero follow-up. And the reporting layer — Wink — was completely empty.</p>
+      <p>The revenue numbers told the real story.</p>
+      <div class="revenue-delta">
+        <div class="rd-label">Revenue — Jan to Apr</div>
+        <div class="revenue-row up">
+          <span class="yr">2024</span>
+          <span class="amt">£338,045</span>
+          <span class="badge">Base year</span>
+        </div>
+        <div class="revenue-row up">
+          <span class="yr">2025</span>
+          <span class="amt">£400,000+</span>
+          <span class="badge">+18%</span>
+        </div>
+        <div class="revenue-row down">
+          <span class="yr">2026</span>
+          <span class="amt">£239,000</span>
+          <span class="badge">−40% · £160k gap</span>
+        </div>
+      </div>
+    </div>
+    <div class="gaps-stack">
+      <div class="gap-item">
+        <span class="gn">G01</span>
+        <div>
+          <div class="gt">GHL → ServiceM8 handoff broken</div>
+          <div class="gd">Silent failures on every qualified lead. Manual intervention masking the gap.</div>
+        </div>
+        <span class="gi">£54k/yr</span>
+      </div>
+      <div class="gap-item">
+        <span class="gn">G02</span>
+        <div>
+          <div class="gt">No quote follow-up system</div>
+          <div class="gd">Quotes expiring silently. No SMS, no email, no systematic chase.</div>
+        </div>
+        <span class="gi">£100k/yr</span>
+      </div>
+      <div class="gap-item">
+        <span class="gn">G03</span>
+        <div>
+          <div class="gt">Engineer-led scheduling</div>
+          <div class="gd">Engineers self-scheduling. White space uncontrolled. Office had no visibility.</div>
+        </div>
+        <span class="gi">£156k/yr</span>
+      </div>
+      <div class="gap-item">
+        <span class="gn">G04</span>
+        <div>
+          <div class="gt">Wink reporting layer empty</div>
+          <div class="gd">All four data pipelines inactive. Business decisions made entirely blind.</div>
+        </div>
+        <span class="gi">Multiplier</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA SECTION -->
+<section class="media-section reveal">
+  <div class="media-intro">
+    <div class="media-intro-left">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Proof of work</h2>
+    </div>
+    <button class="add-media-btn" onclick="openAddMedia()">+ Add screenshot or video</button>
+  </div>
+
+  <div id="media-grid" class="media-grid">
+    <!-- pre-loaded placeholder slots -->
+    <div class="media-slot" id="slot-before-1">
+      <img class="media-thumb" src="/mnt/project/ghl_img.jpg" onerror="this.parentElement.style.display='none'" alt="GHL pipeline view">
+      <div class="media-caption">
+        <span class="caption-text" contenteditable="true">GHL pipeline — 978 opportunities, Completed stage showing £212k not yet attributed to Won. The dashboard was technically live but reporting nothing actionable.</span>
+        <span class="media-type-badge badge-img">IMG</span>
+      </div>
+      <button class="delete-btn" onclick="removeSlot('slot-before-1')">×</button>
+    </div>
+    <div class="media-slot" id="slot-before-2">
+      <img class="media-thumb" src="/mnt/project/Mjp_Dashboard.jpg" onerror="this.parentElement.style.display='none'" alt="MJP Dashboard">
+      <div class="media-caption">
+        <span class="caption-text" contenteditable="true">Dashboard showing Won = £0 across all stages. 479 completed jobs, zero attributed revenue. This is what the business looked like before the sprint.</span>
+        <span class="media-type-badge badge-img">IMG</span>
+      </div>
+      <button class="delete-btn" onclick="removeSlot('slot-before-2')">×</button>
+    </div>
+    <div class="media-slot" id="slot-before-3">
+      <img class="media-thumb" src="/mnt/project/Scenario_1.jpg" onerror="this.parentElement.style.display='none'" alt="Make Scenario">
+      <div class="media-caption">
+        <span class="caption-text" contenteditable="true">Make scenario architecture — the rebuilt GHL ↔ ServiceM8 integration with full three-pathway routing, deduplication logic, and Slack error handling.</span>
+        <span class="media-type-badge badge-img">IMG</span>
+      </div>
+      <button class="delete-btn" onclick="removeSlot('slot-before-3')">×</button>
+    </div>
+    <div class="media-slot" id="slot-before-4">
+      <img class="media-thumb" src="/mnt/project/current_source_att.jpg" onerror="this.parentElement.style.display='none'" alt="Source Attribution Workflow">
+      <div class="media-caption">
+        <span class="caption-text" contenteditable="true">Source attribution workflow — tracking every inbound lead across Google Ads, Meta, GMB, Billboard, Organic. Every channel now has a traceable path to revenue.</span>
+        <span class="media-type-badge badge-img">IMG</span>
+      </div>
+      <button class="delete-btn" onclick="removeSlot('slot-before-4')">×</button>
+    </div>
+  </div>
+
+  <!-- Drop zone (always visible at bottom) -->
+  <div class="drop-zone" id="drop-zone" style="margin-top:16px"
+    ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)"
+    onclick="triggerFileInput()">
+    <div class="dz-icon">⊕</div>
+    <div class="dz-title">Drop screenshots or videos here</div>
+    <div class="dz-sub">Or click to browse · JPG, PNG, GIF, MP4, MOV, WEBM · Or paste a YouTube / Loom / Vimeo link above</div>
+  </div>
+  <input type="file" id="file-input" accept="image/*,video/*" multiple style="display:none" onchange="handleFileSelect(event)">
+</section>
+
+<!-- VIDEO EMBED MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal-box">
+    <h3>Add media</h3>
+    <p>Upload a file, or embed a video from YouTube, Loom, or Vimeo.</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('upload')">Upload file</button>
+      <button class="modal-tab" onclick="switchTab('embed')">Embed video</button>
+    </div>
+    <div id="tab-upload">
+      <div class="drop-zone" style="padding:32px" onclick="triggerFileInput()">
+        <div class="dz-icon">↑</div>
+        <div class="dz-title">Click to select files</div>
+        <div class="dz-sub">Images or videos · multiple allowed</div>
+      </div>
+    </div>
+    <div id="tab-embed" style="display:none">
+      <input class="modal-input" id="embed-url" type="url" placeholder="https://www.youtube.com/watch?v=... or loom.com/share/...">
+      <div class="modal-hint">Supports YouTube, Loom, Vimeo. The video will be embedded directly in the case study.</div>
+      <input class="modal-input" id="embed-caption" type="text" placeholder="Caption (optional)">
+    </div>
+    <div class="modal-actions" style="margin-top:20px">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-confirm" id="modal-confirm" onclick="confirmEmbed()">Add video</button>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE BUILT -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">What we <em>built</em></h2>
+  </div>
+  <div class="phases-grid">
+    <div class="phase-card">
+      <div class="phase-tag">Phase 1 · Week 1</div>
+      <h3>Foundation & data architecture</h3>
+      <ul>
+        <li>Full Make scenario rebuild from scratch</li>
+        <li>Three-pathway routing — Urgent / Core / VIP</li>
+        <li>GHL_Ref unique ID + deduplication logic</li>
+        <li>Bidirectional GHL ↔ SM8 real-time sync</li>
+        <li>Slack error alerts — zero silent failures</li>
+        <li>7,000+ contacts deduped and re-tagged</li>
+        <li>36 SM8 job categories mapped and routed</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-tag">Phase 2 · Week 2</div>
+      <h3>Operations & conversion engine</h3>
+      <ul>
+        <li>SM8 job-type time blocks per category</li>
+        <li>Daily capacity limits enforced per engineer</li>
+        <li>Geographic zone-based scheduling rules</li>
+        <li>70/30 planned vs reactive diary split</li>
+        <li>Office diary ownership fully restored</li>
+        <li>Quote follow-up: 24h SMS → 48h email → 5-day final</li>
+        <li>Burdi job number compliance enforced</li>
+      </ul>
+    </div>
+    <div class="phase-card">
+      <div class="phase-tag">Phase 3–4 · Week 3–4</div>
+      <h3>Intelligence layer & handover</h3>
+      <ul>
+        <li>All four Wink data feeds validated and live</li>
+        <li>Lead Source → Revenue dashboard</li>
+        <li>Revenue per Engineer per Day + leaderboard</li>
+        <li>Pipeline vs Converted Revenue tracking</li>
+        <li>Job profitability visibility introduced</li>
+        <li>Full automation register documented</li>
+        <li>SOPs for scheduling, quoting, error resolution</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">The <em>results</em></h2>
+  </div>
+  <div class="results-bento">
+    <div class="result-cell wide highlight">
+      <div class="rv">£212k</div>
+      <div class="rd">In completed job revenue correctly attributed to Won for the first time. Previously invisible on the dashboard.</div>
+    </div>
+    <div class="result-cell wide">
+      <div class="rv">1,398</div>
+      <div class="rd">Stale opportunities correctly updated from Open → Lost. Conversion rate calculations fixed instantly.</div>
+    </div>
+    <div class="result-cell wide">
+      <div class="rv">&lt;2%</div>
+      <div class="rd">GHL → SM8 failure rate. Down from 10%+. Every qualified lead now creates a traceable job card.</div>
+    </div>
+    <div class="result-cell wide">
+      <div class="rv">36</div>
+      <div class="rd">SM8 job categories all mapped and routed correctly through the full pathway system.</div>
+    </div>
+    <div class="result-cell wide">
+      <div class="rv">100%</div>
+      <div class="rd">Wink data coverage target achieved. All four upstream systems feeding the reporting layer.</div>
+    </div>
+    <div class="result-cell wide">
+      <div class="rv">30:1</div>
+      <div class="rd">Conservative sprint ROI. £310k+ recoverable annually against a £5,000 sprint investment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Sprint timeline</h2>
+  </div>
+  <div style="max-width:560px">
+    <div class="timeline">
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Week 1</div>
+        <div class="tl-title">Foundation complete</div>
+        <div class="tl-desc">Make scenarios rebuilt. GHL_Ref dedup live. Three-pathway routing active. 7,000+ contacts cleaned. KPI baselines locked.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Week 2</div>
+        <div class="tl-title">Operations live</div>
+        <div class="tl-desc">GHL → SM8 job creation confirmed end-to-end. Scheduling rules configured. Quote follow-up automation active and tested.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Week 3</div>
+        <div class="tl-title">Intelligence layer active</div>
+        <div class="tl-desc">All Wink data feeds validated. Five dashboards live. First baseline Wink report produced. Red Flag Report activated.</div>
+      </div>
+      <div class="tl-item done">
+        <div class="tl-dot"></div>
+        <div class="tl-week">Week 4</div>
+        <div class="tl-title">Handover complete</div>
+        <div class="tl-desc">Full automation register delivered. SOPs written. System walkthrough with Mark completed. Retained engagement confirmed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="section reveal">
+  <div class="quote-wrap">
+    <blockquote>"You built the right system. Nobody built the pipes. That's what we were here to fix — and that's exactly what got done."</blockquote>
+    <span class="quote-source">OLAIDE BELLO · SYSTEMS OPERATOR · MJP ELECTRICAL · MAY 2026</span>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section reveal">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Same gaps in <em>your</em> business?</h2>
+  </div>
+  <div class="cta-wrap">
+    <div class="cta-left">
+      <p>If you're running a field service business on GHL and ServiceM8 — or a similar stack — the four gaps above are almost certainly present in your system too. Silent integration failures. Unconverted quotes. Self-scheduling engineers. Empty reporting.</p>
+      <p>A 48-hour audit will confirm exactly what's broken and put a revenue number on it. Then a focused 3–4 week sprint closes it.</p>
+      <p>This is a productised engagement with defined deliverables and milestone-based payments. You pay for outcomes, not time.</p>
+    </div>
+    <div class="cta-card">
+      <div class="cta-card-label">Field Service Systems Sprint</div>
+      <h3>From broken pipes to a working system.</h3>
+      <ul class="deliverables">
+        <li>48-hour audit with revenue impact quantified upfront</li>
+        <li>Full GHL ↔ ServiceM8 integration rebuilt clean</li>
+        <li>Scheduling rules and diary ownership to office</li>
+        <li>Quote follow-up automation live and tested</li>
+        <li>Reporting layer connected and dashboards live</li>
+        <li>SOPs, automation register, full documentation</li>
+        <li>14-day post-sprint fix guarantee</li>
+      </ul>
+      <div class="price-row">
+        <span class="price-main">£5,000</span>
+        <span class="price-note">flat fee</span>
+      </div>
+      <div class="price-sub">4 milestone payments · 3–4 weeks · all platforms client-owned</div>
+      <a href="mailto:hello@olaidebello.com" class="cta-primary">Book a free discovery call</a>
+      <a href="mailto:hello@olaidebello.com?subject=48-hour audit" class="cta-secondary">Request a free 48hr audit first</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-brand"><strong>Olaide Bello</strong> · Field Service Systems Operator</span>
+  <span class="footer-note">MJP Electrical Services · Bristol & Bath · Sprint May 2026 · Confidential</span>
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+}, {threshold:0.08});
+reveals.forEach(r => io.observe(r));
+
+/* ── MODAL ── */
+function openAddMedia(){ document.getElementById('modal').classList.add('open'); }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+let currentTab = 'upload';
+function switchTab(tab){
+  currentTab = tab;
+  document.getElementById('tab-upload').style.display = tab==='upload'?'block':'none';
+  document.getElementById('tab-embed').style.display = tab==='embed'?'block':'none';
+  document.querySelectorAll('.modal-tab').forEach((t,i)=>t.classList.toggle('active', (i===0&&tab==='upload')||(i===1&&tab==='embed')));
+  document.getElementById('modal-confirm').textContent = tab==='upload'?'Browse files':'Add video';
+}
+function confirmEmbed(){
+  if(currentTab==='upload'){ triggerFileInput(); closeModal(); return; }
+  const url = document.getElementById('embed-url').value.trim();
+  const cap = document.getElementById('embed-caption').value.trim() || 'Video walkthrough';
+  if(!url) return;
+  const embedHtml = buildEmbedHtml(url);
+  if(!embedHtml){ alert('Paste a valid YouTube, Loom, or Vimeo URL.'); return; }
+  addEmbedSlot(embedHtml, cap);
+  document.getElementById('embed-url').value = '';
+  document.getElementById('embed-caption').value = '';
+  closeModal();
+}
+function buildEmbedHtml(url){
+  let src = '';
+  if(url.includes('youtube.com')||url.includes('youtu.be')){
+    const id = url.match(/(?:v=|youtu\.be\/)([^&?\/]+)/)?.[1];
+    if(id) src = `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+  } else if(url.includes('loom.com')){
+    const id = url.match(/share\/([a-f0-9]+)/)?.[1];
+    if(id) src = `https://www.loom.com/embed/${id}`;
+  } else if(url.includes('vimeo.com')){
+    const id = url.match(/vimeo\.com\/(\d+)/)?.[1];
+    if(id) src = `https://player.vimeo.com/video/${id}`;
+  }
+  if(!src) return null;
+  return `<iframe src="${src}" style="width:100%;aspect-ratio:16/9;border:none;display:block" allowfullscreen loading="lazy"></iframe>`;
+}
+
+/* ── FILE HANDLING ── */
+function triggerFileInput(){ document.getElementById('file-input').click(); }
+function handleFileSelect(e){ Array.from(e.target.files).forEach(addFileSlot); e.target.value=''; }
+function handleDragOver(e){ e.preventDefault(); document.getElementById('drop-zone').classList.add('drag-over'); }
+function handleDragLeave(){ document.getElementById('drop-zone').classList.remove('drag-over'); }
+function handleDrop(e){
+  e.preventDefault();
+  document.getElementById('drop-zone').classList.remove('drag-over');
+  Array.from(e.dataTransfer.files).forEach(addFileSlot);
+}
+
+let slotCounter = 100;
+function addFileSlot(file){
+  const id = 'slot-'+slotCounter++;
+  const isVideo = file.type.startsWith('video');
+  const url = URL.createObjectURL(file);
+  const mediaEl = isVideo
+    ? `<video class="media-thumb" controls><source src="${url}" type="${file.type}"></video>`
+    : `<img class="media-thumb" src="${url}" alt="${file.name}">`;
+  const badge = isVideo ? 'badge-vid">VID' : 'badge-img">IMG';
+  const slot = document.createElement('div');
+  slot.className = 'media-slot';
+  slot.id = id;
+  slot.innerHTML = `${mediaEl}<div class="media-caption"><span class="caption-text" contenteditable="true">Click to add a caption...</span><span class="media-type-badge ${badge}</span></div><button class="delete-btn" onclick="removeSlot('${id}')">×</button>`;
+  document.getElementById('media-grid').appendChild(slot);
+}
+function addEmbedSlot(html, caption){
+  const id = 'slot-'+slotCounter++;
+  const slot = document.createElement('div');
+  slot.className = 'media-slot';
+  slot.id = id;
+  slot.innerHTML = `${html}<div class="media-caption"><span class="caption-text" contenteditable="true">${caption}</span><span class="media-type-badge badge-vid">VID</span></div><button class="delete-btn" onclick="removeSlot('${id}')">×</button>`;
+  document.getElementById('media-grid').appendChild(slot);
+}
+function removeSlot(id){ const el=document.getElementById(id); if(el) el.remove(); }
+
+/* close modal on backdrop click */
+document.getElementById('modal').addEventListener('click', function(e){ if(e.target===this) closeModal(); });
+</script>
+</body>
+</html>
